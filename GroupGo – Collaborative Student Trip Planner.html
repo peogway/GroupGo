@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GroupGo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#12324A;--teal:#2A8C82;--tealbg:#E3F2F0;--yel:#F4B942;--yelbg:#FDF3DC;--yeltx:#8A5B00;--red:#C4473A;--redbg:#F9E4E1;--bg:#F5F6F4;--card:#fff;--ink:#1B2430;--mut:#6B7683;--line:#E1E5E8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#0B1F2F;--teal:#4DB6AA;--tealbg:#173B38;--yelbg:#3A2E14;--yeltx:#F4B942;--redbg:#3C1E1B;--red:#E5766A;--bg:#10151B;--card:#1A2129;--ink:#EEF1F4;--mut:#9AA5B1;--line:#2B343E;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#0B1F2F;--teal:#4DB6AA;--tealbg:#173B38;--yelbg:#3A2E14;--yeltx:#F4B942;--redbg:#3C1E1B;--red:#E5766A;--bg:#10151B;--card:#1A2129;--ink:#EEF1F4;--mut:#9AA5B1;--line:#2B343E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.35}
+#app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:84px;position:relative}
+header{background:var(--navy);color:#fff;padding:18px 20px 20px}
+header h1{font-size:24px;letter-spacing:-.4px}header p{font-size:13px;opacity:.75;margin-top:3px}
+main{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.l{display:flex;align-items:center;gap:12px;min-width:0}
+.t{font-weight:600}.m{font-size:12.5px;color:var(--mut)}
+label{font-size:12px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
+input{width:100%;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.btn{background:var(--teal);color:#fff;border-radius:14px;padding:14px;font-weight:600;font-size:16px;text-align:center;width:100%}
+.btn.y{background:var(--yel);color:#1B2430}.btn.o{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.g{background:var(--tealbg);color:var(--teal)}.y{background:var(--yelbg);color:var(--yeltx)}.r{background:var(--redbg);color:var(--red)}
+.th{width:48px;height:48px;border-radius:10px;flex:none}
+.av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;border:2px solid var(--bg);margin-right:-8px}
+.bar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.vt{display:flex;gap:6px}.vt button{flex:1;padding:9px 0;border-radius:9px;border:1px solid var(--line);font-weight:600;font-size:13px;color:var(--mut)}
+.vt button.on.y1{background:var(--tealbg);color:var(--teal);border-color:var(--teal)}.vt button.on.m1{background:var(--yelbg);color:var(--yeltx);border-color:var(--yeltx)}.vt button.on.n1{background:var(--redbg);color:var(--red);border-color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut)}.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 0 16px;font-size:11.5px;font-weight:600;color:var(--mut)}nav button.on{color:var(--teal)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:9}
+.ev{display:flex;gap:12px;align-items:center}.ev .tm{width:46px;font-size:13px;font-weight:600;color:var(--mut);flex:none}.ev .card{flex:1;flex-direction:row;align-items:center;padding:10px 12px}
+.sm{width:auto;padding:9px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const LIB=[
+{id:'torv',n:'Torvehallerne food market',t:'Food',p:15,c:'#2A8C82,#12324A'},
+{id:'ros',n:'Rosenborg Castle',t:'Sights · student ticket',p:13,c:'#E8A33D,#C4473A'},
+{id:'nyh',n:'Nyhavn canal tour',t:'Boat · 1 hour',p:18,c:'#9DB8A6,#2A8C82'},
+{id:'gly',n:'Ny Carlsberg Glyptotek',t:'Museum · student ticket',p:10,c:'#D9C9A8,#8C6B3F'},
+{id:'ref',n:'Reffen street food',t:'Food · outdoor market',p:12,c:'#F4B942,#B5651D'},
+{id:'tiv',n:'Tivoli Gardens',t:'Closed in March',p:0,c:'#9DB8A6,#12324A',closed:1}];
+const M=['Mahdi','Vu','Chenkai','Hung'],COL={Mahdi:'#2A8C82',Vu:'#12324A',Chenkai:'#B5651D',Hung:'#7A5C9E'};
+const FIXED=42,SLOTS=['10:00','12:30','15:30','11:00','14:00'];
+const init=()=>({created:false,trip:{name:'Copenhagen weekend',dest:'Copenhagen, Denmark',start:'2027-03-20',end:'2027-03-21'},acts:[],custom:[],votes:{},lim:{Mahdi:150,Vu:150,Chenkai:150,Hung:150},me:'Mahdi',tab:'trip'});
+let S;try{S=JSON.parse(localStorage.getItem('gg'))}catch(e){}S=S||init();
+const save=()=>{try{localStorage.setItem('gg',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all=()=>[...LIB,...S.custom],sel=()=>all().filter(a=>S.acts.includes(a.id));
+const grad=c=>`linear-gradient(135deg,${c.split(',')[0]},${c.split(',')[1]})`;
+const tally=a=>{const v=S.votes[a.id]||{};const r={y:0,m:0,n:0};Object.values(v).forEach(x=>r[x]++);r.score=2*r.y+r.m-r.n;r.cast=r.y+r.m+r.n;return r};
+const minLim=()=>Math.min(...M.map(m=>+S.lim[m]||0));
+function plan(){const budget=minLim()-FIXED;let used=0;const inc=[],out=[];
+ sel().map(a=>({a,t:tally(a)})).sort((x,y)=>y.t.score-x.t.score).forEach(({a,t})=>{
+  if(t.cast===0)out.push([a,'No votes yet']);else if(t.score<=0)out.push([a,'Group doesn’t want it']);
+  else if(used+a.p>budget||inc.length>=SLOTS.length)out.push([a,used+a.p>budget?'Over the group’s budget':'No free time slot']);
+  else{inc.push({a,t});used+=a.p}});
+ return{inc,out,used}}
+const fd=(d,o)=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',o)}catch(e){return d}};
+const day2=()=>{const d=new Date(S.trip.start+'T12:00:00');d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)};
+const avs=()=>`<span style="display:inline-flex;padding-right:8px">${M.map(m=>`<span class="av" style="background:${COL[m]}" title="${m}">${m[0]}</span>`).join('')}</span>`;
+const hd=(t,s)=>`<header><h1>${t}</h1><p>${s}</p></header>`;
+const bar=(parts)=>`<div class="bar">${parts.map(([w,c])=>`<div style="width:${w}%;background:${c}"></div>`).join('')}</div>`;
+const act=(a,right)=>`<div class="card row" style="flex-direction:row;padding:12px"><div class="l"><div class="th" style="background:${grad(a.c)}"></div><div style="min-width:0"><div class="t">${esc(a.n)}</div><div class="m">${esc(a.t)}${a.p&&!a.closed?' · €'+a.p:''}</div></div></div>${right}</div>`;
+
+function vTrip(){
+ if(!S.created)return hd('Create a trip','Plan it together, decide it together')+`<main>
+ <div><label>Trip name</label><input id="f-name" value="${esc(S.trip.name)}"></div>
+ <div><label>Destination</label><input id="f-dest" value="${esc(S.trip.dest)}"></div>
+ <div class="row"><div style="flex:1"><label>Start</label><input type="date" id="f-start" value="${S.trip.start}"></div><div style="flex:1"><label>End</label><input type="date" id="f-end" value="${S.trip.end}"></div></div>
+ <div><label>Invite friends</label><div class="card row" style="flex-direction:row;padding:10px 14px"><span class="m" style="font-size:14px">groupgo.app/join/cph-weekend</span><button class="pill g" data-a="copy">Copy link</button></div></div>
+ <div class="row" style="justify-content:flex-start">${avs()}<span class="m">4 friends joined</span></div>
+ <button class="btn" data-a="create">Create trip</button></main>`;
+ const v=sel().reduce((s,a)=>s+tally(a).cast,0),tot=sel().length*4,p=plan();
+ return hd(esc(S.trip.name),`${fd(S.trip.start,{day:'numeric',month:'long'})} – ${fd(S.trip.end,{day:'numeric',month:'long',year:'numeric'})} · 4 travellers`)+`<main>
+ <div class="row">${avs()}<span class="pill ${tot&&v===tot?'g':'y'}">${tot&&v===tot?'Everyone voted':'Voting open'}</span></div>
+ <div class="card"><div class="row"><div><div class="t">Where we are</div><div class="m">${sel().length} activities added · ${tot-v} votes missing</div></div><div style="text-align:right"><b style="color:var(--teal);font-size:20px">€${minLim()}</b><div class="m">lowest limit</div></div></div>
+ ${bar([[tot?v/tot*100:0,'var(--teal)']])}</div>
+ <div class="card row" style="flex-direction:row"><span class="m" style="font-size:14px">groupgo.app/join/cph-weekend</span><button class="pill g" data-a="copy">Copy link</button></div>
+ <button class="btn y" data-t="acts">Add an activity</button>
+ <button class="btn o" data-t="votes">Vote now</button>
+ <button class="btn o" data-t="plan">See itinerary (${p.inc.length} planned)</button>
+ <button class="m" data-a="reset" style="padding:10px;text-decoration:underline">Reset demo</button></main>`}
+
+function vActs(){
+ const rows=LIB.map(a=>{const on=S.acts.includes(a.id);return act(a,a.closed?'<span class="pill r">Closed</span>':`<button class="pill ${on?'g':''}" style="${on?'':'background:var(--teal);color:#fff'}" data-a="tog" data-id="${a.id}">${on?'Added ✓':'+ Add'}</button>`)}).join('');
+ const cu=S.custom.map(a=>act(a,`<button class="pill r" data-a="del" data-id="${a.id}">Remove</button>`)).join('');
+ return hd('Add activities','Suggest places for the group')+`<main>${rows}${cu}
+ <div class="card"><div class="t">Suggest your own</div><input id="c-n" placeholder="Place or activity name"><input id="c-p" type="number" min="0" inputmode="numeric" placeholder="Price per person (€)"><button class="btn sm" data-a="addc">Add to group list</button></div>
+ <div class="m" style="text-align:center">${S.acts.length} added to the group list</div></main>`}
+
+function vVotes(){
+ const list=sel();  
+ const cards=list.map(a=>{const t=tally(a),mine=(S.votes[a.id]||{})[S.me];
+  const b=['y','m','n'].map(k=>`<button class="${mine===k?'on '+k+'1':''}" data-a="vote" data-id="${a.id}" data-v="${k}">${{y:'Yes',m:'Maybe',n:'No'}[k]}</button>`).join('');
+  return `<div class="card"><div class="row"><div class="l"><div class="th" style="width:40px;height:40px;background:${grad(a.c)}"></div><div class="t">${esc(a.n)}</div></div></div>
+  ${bar([[t.y*25,'var(--teal)'],[t.m*25,'var(--yel)'],[t.n*25,'var(--red)']])}
+  <div class="row m" style="font-weight:600"><span style="color:var(--teal)">Yes ${t.y}</span><span style="color:var(--yeltx)">Maybe ${t.m}</span><span style="color:var(--red)">No ${t.n}</span></div>
+  <div class="vt">${b}</div></div>`}).join('');
+ return hd('Vote together',`${sel().reduce((s,a)=>s+tally(a).cast,0)} of ${list.length*4} votes cast`)+`<main>
+ <div><label>Voting as</label><div class="chips">${M.map(m=>`<button class="${S.me===m?'on':''}" data-a="me" data-id="${m}">${m}</button>`).join('')}</div></div>
+ ${cards||'<div class="card m" style="text-align:center;padding:24px">No activities yet. Add some first.<br><br><button class="btn sm" data-t="acts">Add activities</button></div>'}
+ ${list.length?'<button class="btn o" data-a="fill">Fill in friends’ votes (demo)</button>':''}</main>`}
+
+function vBudget(){
+ const p=plan(),est=p.used+FIXED,lim=minLim(),ok=est<=lim;
+ return hd('Budget','Shared limit per person')+`<main>
+ <div class="card"><div class="row"><div><div class="m">Estimated cost per person</div><div style="font-size:34px;font-weight:700;letter-spacing:-1px">€${est}</div></div><span class="pill ${ok?'g':'r'}">${ok?'Within budget':'Over budget'}</span></div>
+ ${bar([[Math.min(100,lim?est/lim*100:100),ok?'var(--teal)':'var(--red)']])}
+ <div class="row m"><span>€${est} of €${lim}</span><span>${ok?'€'+(lim-est)+' left':'€'+(est-lim)+' over'}</span></div></div>
+ <div class="card"><div class="t">Breakdown</div>
+ <div class="row"><span>Activities (${p.inc.length})</span><span>€${p.used}</span></div><div class="row"><span>Food</span><span>€30</span></div><div class="row"><span>Local transport</span><span>€12</span></div></div>
+ <div class="card"><div class="t">Spending limits</div>${M.map(m=>`<div class="row"><div class="l"><span class="av" style="background:${COL[m]};margin:0">${m[0]}</span><span class="t">${m}</span></div><div style="width:110px;display:flex;align-items:center;gap:6px">€<input type="number" min="0" inputmode="numeric" value="${S.lim[m]}" data-lim="${m}" aria-label="${m} limit"></div></div>`).join('')}
+ <div class="m">The itinerary stays within the lowest limit.</div></div></main>`}
+
+function vPlan(){
+ const p=plan(),d1=fd(S.trip.start,{weekday:'long',day:'numeric',month:'long'}),d2=fd(day2(),{weekday:'long',day:'numeric',month:'long'});
+ const ev=(x,i)=>`<div class="ev"><div class="tm">${SLOTS[i]}</div><div class="card"><div class="th" style="width:40px;height:40px;background:${grad(x.a.c)}"></div><div><div class="t" style="font-size:14px">${esc(x.a.n)}</div><div class="m">${x.t.y} yes · €${x.a.p}</div></div></div></div>`;
+ const day=(label,from,to)=>{const r=p.inc.slice(from,to).map((x,i)=>ev(x,from+i)).join('');return r?`<div class="t">${label}</div>${r}`:''};
+ return hd('Final itinerary','Built from the group’s votes')+`<main>
+ ${p.inc.length?day(d1,0,3)+day(d2,3,5):'<div class="card m" style="text-align:center;padding:24px">Nothing planned yet. Add activities and vote, and the most popular ones appear here.</div>'}
+ ${p.out.length?`<div class="card"><div class="t">Left out</div>${p.out.map(([a,r])=>`<div class="row"><span>${esc(a.n)}</span><span class="pill y">${r}</span></div>`).join('')}</div>`:''}
+ <button class="btn y" data-a="share"${p.inc.length?'':' disabled'}>Share itinerary</button></main>`}
+
+const TABS=[['trip','Trip'],['acts','Activities'],['votes','Votes'],['budget','Budget'],['plan','Plan']];
+const V={trip:vTrip,acts:vActs,votes:vVotes,budget:vBudget,plan:vPlan};
+function render(){const st=window.scrollY;
+ $app.innerHTML=V[S.tab]()+(S.created?`<nav>${TABS.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav>`:'');
+ window.scrollTo(0,st);save()}
+const $app=document.getElementById('app');
+let tt;function toast(s){clearTimeout(tt);document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.textContent=s;document.body.appendChild(e);tt=setTimeout(()=>e.remove(),1800)}
+async function copy(s,msg){try{await navigator.clipboard.writeText(s);toast(msg)}catch(e){toast('Copy isn’t available here')}}
+$app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){S.tab=t.dataset.t;render();window.scrollTo(0,0);return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='create'){const n=$('f-name').value.trim(),d=$('f-dest').value.trim(),s=$('f-start').value,en=$('f-end').value;
+  if(!n||!d||!s||!en){toast('Fill in every field');return}if(en<s){toast('End date is before the start');return}
+  S.trip={name:n,dest:d,start:s,end:en};S.created=true;S.tab='trip';render();toast('Trip created')}
+ else if(a==='copy')copy('https://groupgo.app/join/cph-weekend','Invite link copied');
+ else if(a==='tog'){S.acts=S.acts.includes(id)?S.acts.filter(x=>x!==id):[...S.acts,id];render()}
+ else if(a==='addc'){const n=$('c-n').value.trim(),p=+$('c-p').value;if(!n){toast('Give it a name');return}
+  const c=['#2A8C82,#12324A','#E8A33D,#C4473A','#7A5C9E,#12324A'][S.custom.length%3],i='c'+Date.now();S.custom.push({id:i,n,t:'Suggested by you',p:p>0?p:0,c});S.acts.push(i);render();toast('Added')}
+ else if(a==='del'){S.custom=S.custom.filter(x=>x.id!==id);S.acts=S.acts.filter(x=>x!==id);delete S.votes[id];render()}
+ else if(a==='me'){S.me=id;render()}
+ else if(a==='vote'){const v=S.votes[id]=S.votes[id]||{};v[S.me]=b.dataset.v;render()}
+ else if(a==='fill'){sel().forEach(x=>{const v=S.votes[x.id]=S.votes[x.id]||{};M.forEach(m=>{if(!v[m])v[m]=['y','y','m','n'][Math.floor(Math.random()*4)]})});render();toast('Friends have voted')}
+ else if(a==='share'){const p=plan();copy(S.trip.name+'\n'+p.inc.map((x,i)=>SLOTS[i]+' '+x.a.n+' (€'+x.a.p+')').join('\n'),'Itinerary copied')}
+ else if(a==='reset'){if(confirm('Reset the demo and start again?')){S=init();render()}}
+});
+function $(i){return document.getElementById(i)}
+$app.addEventListener('change',e=>{const m=e.target.dataset.lim;if(m){S.lim[m]=Math.max(0,+e.target.value||0);render();toast('Limit updated')}});
+render();
+</script>
+</body>
+</html>
